@@ -1,0 +1,22 @@
+{
+  "id": "V02-05-lenses-v1",
+  "established": "2026-10-20 before lens reference/production runs",
+  "parent": "WaveStudio/validation/plans/V02_ACCEPTANCE_V1.md",
+  "geometry": {"aperture":8,"thickness":2,"radii":[[12,-12],[-12,12]],"centre":[28,24],"index":1.5},
+  "wavelength":2,"amplitude":1,"phase":0.3,"start_time":8,
+  "source_centre":[12,24],"source_aperture":40,
+  "domain":[64,48],"border_width":3,"border_rate":2,"courant":0.5,
+  "spacings":[0.08333333333333333,0.041666666666666664],
+  "window":[64,80],"window_sensitivity":[80,96],
+  "larger_domain":[80,64],"larger_shift":[8,8],
+  "probes_x":[34,38,42],"probes_y":[20,28],"profile_samples":65,
+  "reference":{
+    "method":"Outgoing exp(+iwt) Helmholtz Lippmann-Schwinger, integrated self-cell, analytic circular/plane contains independent of production contour/raster; full plane incidence.",
+    "spacings":[0.08333333333333333,0.041666666666666664,0.020833333333333332],
+    "subcells":8,"subcell_refinement":16,"max_cells":131072,"gmres_rtol":1e-9,"maxiter":60,
+    "cylinder":{"radius":1,"index":1.5,"probe_radii":[2,4],"angles":40,"modes":[40,60]}
+  },
+  "limits":{"cylinder_l2":0.01,"reference_grid_l2":0.01,"reference_geometry_l2":0.01,"reference_residual":1e-6,
+    "fdtd_reference_l2":0.05,"fdtd_grid_l2":0.02,"dt_l2":0.01,"domain_l2":0.01,"window_l2":0.01},
+  "scope":"A02-04 geometry and positive/negative wave cases. Refine reference and calibrate cylinder before production comparison. Preserve every failed gate. No thin-lens fit, gain/phase/time alignment or tolerance relaxation. UI/resources/bundle acceptance is separate."
+}

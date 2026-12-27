@@ -1,0 +1,45 @@
+--- a/validation/directional_pilot.py
++++ b/validation/directional_pilot.py
+@@ -106,8 +106,7 @@
+         # Counterpropagating packet starts ahead, crosses r=0 during this run.
+         # Set BOTH time levels analytically; no zero-velocity initialization artefact.
+         def incoming(t):
+-            coordinate = r+t-policy.get('counterwave_center',10.)
+-            return (.4*np.exp(-(coordinate/2)**2-(s/4)**2)*np.sin(2*np.pi*coordinate/2)).astype(np.float32)
++            return (.4*np.exp(-((r+t-10)/2)**2-(s/4)**2)*np.sin(2*np.pi*(r+t-10)/2)).astype(np.float32)
+         reverse.u.copy_(torch.tensor(incoming(0.)))
+         reverse.u_prev.copy_(torch.tensor(incoming(-sim.dt)))
+         reverse.u.masked_fill_(reverse.walls,0)
+@@ -163,12 +162,9 @@
+ 
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument('--policy',type=Path,default=ROOT/'validation/v02-pilot-v2.json')
++    parser.add_argument('--policy',type=Path,default=ROOT/'validation/v02-pilot-v1.json')
+     parser.add_argument('--output',type=Path,required=True)
+     args = parser.parse_args()
+-    args.policy = args.policy.resolve()
+-    paths = [args.policy,Path(__file__),ROOT/'wave_sim2d/wave_simulation.py',ROOT/'wave_sim2d/config.py']
+-    source_hashes = {str(p.relative_to(ROOT) if p.is_relative_to(ROOT) else p):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+     policy = json.loads(args.policy.read_text())
+     torch.set_num_threads(1)
+     started = time.perf_counter()
+@@ -181,15 +177,15 @@
+             ratio = selected[1]['forward_relative_l2']/selected[0]['forward_relative_l2']
+             refinement.append({'angle_degrees':angle,'mode':mode,'error_ratio':ratio,
+                                'passed':ratio <= policy['limits']['refinement_error_ratio']})
+-    unchanged = source_hashes == {str(p.relative_to(ROOT) if p.is_relative_to(ROOT) else p):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
++    paths = [args.policy,Path(__file__),ROOT/'wave_sim2d/wave_simulation.py',ROOT/'wave_sim2d/config.py']
+     report = {
+         'policy':policy, 'platform':platform.platform(), 'machine':platform.machine(),
+         'python':platform.python_version(),'numpy':np.__version__,'torch':torch.__version__,
+         'device':'cpu','dtype':'float32','threads':torch.get_num_threads(),
+         'engine_git_head':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+-        'source_sha256':source_hashes, 'sources_unchanged_during_run':unchanged,
++        'source_sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths},
+         'cases':cases,'refinement':refinement,'elapsed_seconds':time.perf_counter()-started,
+-        'passed':all(c['passed'] for c in cases+refinement) and unchanged,
++        'passed':all(c['passed'] for c in cases+refinement),
+         'limitations':['Central uniform-beam feasibility only; aperture diffraction and Gaussian profiles need V02-03.',
+                        'No MPS, material, detector timing or native UI acceptance is implied.'],
+     }

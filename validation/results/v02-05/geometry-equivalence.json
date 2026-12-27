@@ -1,0 +1,100 @@
+{
+  "passed": true,
+  "reference_implementation_unchanged": true,
+  "final_runtime_sha256": {
+    "wave_sim2d/wave_visualizer.py": "9a0bb0a479e8b31ad8814ba41eb1fc4465a2588815a16ad032fef50050fde0fc",
+    "wave_sim2d/config.py": "1a167a5705a9f36866c838e8507ab58dd580c107b5caa37aefb27c41bd78ae11",
+    "wave_sim2d/__init__.py": "1e1cf7c05ae7abe55882d61baa1b4dee5244c6bd126ef6a05baacea68c3ca58e",
+    "wave_sim2d/sources.py": "b1e912dac28aa428d3355dac4e7d78114f909507d0d1ed36d43b1031b64a9837",
+    "wave_sim2d/geometry.py": "4e38e94a27e1c229d40ba6d9c3bd383c2f67931b88f6fd8ae893a698b3a8ec8e",
+    "wave_sim2d/masks.py": "3a678c81b902e9bff11d8a7cafa9211248e108c646d1411a56938ecaad0e9725",
+    "wave_sim2d/lenses.py": "1d404bf92d33f84864712691e8d5d1e337a3065528b05f635b5d56de1debc025",
+    "wave_sim2d/main.py": "192dc31c93d8927f40cfa1eb84a5abbec8fe8babefd242fd032be6e570422358",
+    "wave_sim2d/wave_simulation.py": "91c7d18513a728c9c95001d31c5987a8694d586e6af8585e8e850328e12b7afc",
+    "wave_sim2d/dispersion.py": "a6f59730f7341f2882815d2a88227205039ed2eaa47779f6418fc7737176c76c",
+    "wave_sim2d/measurements.py": "e6c959349d1eda708035e43100c988f583be8b3c3a6a79c03cb3fc663a478360"
+  },
+  "qualified_runtime_sha256": {
+    "wave_sim2d/wave_visualizer.py": "9a0bb0a479e8b31ad8814ba41eb1fc4465a2588815a16ad032fef50050fde0fc",
+    "wave_sim2d/config.py": "1a167a5705a9f36866c838e8507ab58dd580c107b5caa37aefb27c41bd78ae11",
+    "wave_sim2d/__init__.py": "1e1cf7c05ae7abe55882d61baa1b4dee5244c6bd126ef6a05baacea68c3ca58e",
+    "wave_sim2d/sources.py": "b1e912dac28aa428d3355dac4e7d78114f909507d0d1ed36d43b1031b64a9837",
+    "wave_sim2d/geometry.py": "b63bf1c0afb6594839cd37b35e0c5fddca554bfe0a032bab561ef42236989b8c",
+    "wave_sim2d/masks.py": "3a678c81b902e9bff11d8a7cafa9211248e108c646d1411a56938ecaad0e9725",
+    "wave_sim2d/lenses.py": "3a2d7d611c29c73eabf651d308ccaba6eea728b6a6523cc6e2111536e13657db",
+    "wave_sim2d/main.py": "192dc31c93d8927f40cfa1eb84a5abbec8fe8babefd242fd032be6e570422358",
+    "wave_sim2d/wave_simulation.py": "91c7d18513a728c9c95001d31c5987a8694d586e6af8585e8e850328e12b7afc",
+    "wave_sim2d/dispersion.py": "a6f59730f7341f2882815d2a88227205039ed2eaa47779f6418fc7737176c76c",
+    "wave_sim2d/measurements.py": "e6c959349d1eda708035e43100c988f583be8b3c3a6a79c03cb3fc663a478360"
+  },
+  "cases": [
+    {
+      "radii": [
+        12,
+        -12
+      ],
+      "case": "coarse",
+      "exact": true
+    },
+    {
+      "radii": [
+        12,
+        -12
+      ],
+      "case": "fine",
+      "exact": true
+    },
+    {
+      "radii": [
+        12,
+        -12
+      ],
+      "case": "half_dt",
+      "exact": true
+    },
+    {
+      "radii": [
+        12,
+        -12
+      ],
+      "case": "larger",
+      "exact": true
+    },
+    {
+      "radii": [
+        -12,
+        12
+      ],
+      "case": "coarse",
+      "exact": true
+    },
+    {
+      "radii": [
+        -12,
+        12
+      ],
+      "case": "fine",
+      "exact": true
+    },
+    {
+      "radii": [
+        -12,
+        12
+      ],
+      "case": "half_dt",
+      "exact": true
+    },
+    {
+      "radii": [
+        -12,
+        12
+      ],
+      "case": "larger",
+      "exact": true
+    }
+  ],
+  "qualification_sha256": "6325c6f456a4274cb337efbd746272bd81588ea88f6844851ccbfc7b2cb1e966",
+  "old_lenses_sha256": "3a2d7d611c29c73eabf651d308ccaba6eea728b6a6523cc6e2111536e13657db",
+  "final_lenses_sha256": "1d404bf92d33f84864712691e8d5d1e337a3065528b05f635b5d56de1debc025",
+  "scope": "Exact contour and prepared-array bridge for both optical qualification scenes, both dx, half dt and translated larger domain. Later-window case shares coarse arrays. Common partition additionally prevents thin-meniscus chord crossing."
+}

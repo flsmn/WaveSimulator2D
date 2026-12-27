@@ -73,14 +73,74 @@ class Grid:
 
 
 @dataclass(frozen=True)
+class SourceTime:
+    mode: str = 'continuous'
+    start_time: float = 0.0
+    duration: float = 8.0
+
+    def __post_init__(self):
+        if self.mode not in ('continuous', 'pulse'):
+            raise ConfigurationError('Unknown source time mode.')
+        finite(self.start_time, 'Source start time', minimum=0)
+        finite(self.duration, 'Pulse duration', positive=True)
+        finite(self.start_time+self.duration, 'Source end time')
+
+    def validate(self, wavelength):
+        if self.mode == 'pulse' and self.duration < 2*wavelength:
+            raise ConfigurationError('Pulse duration must cover at least two carrier periods.')
+        return self
+
+    def status(self, t, first_delay=0., last_delay=0.):
+        finite(t, 'Simulation time', minimum=0)
+        first, last = self.start_time+first_delay, self.start_time+last_delay
+        if t < first or self.mode == 'pulse' and t == first:
+            return 'Waiting'
+        if self.mode == 'pulse' and t >= last+self.duration:
+            return 'Finished'
+        return 'Emitting'
+
+    def value(self, t, wavelength, phase=0.):
+        """Scalar local waveform, with exact compact pulse endpoints."""
+        finite(t, 'Signal time')
+        finite(wavelength, 'Wavelength', positive=True)
+        finite(phase, 'Phase')
+        self.validate(wavelength)
+        return self.signal(t-self.start_time, 2*math.pi/wavelength, phase)
+
+    def signal(self, tau, omega, phase, ops=None):
+        """One temporal definition for scalar local and tensor angular sources."""
+        if ops is not None:
+            active = tau >= 0 if self.mode == 'continuous' else (tau > 0) & (tau < self.duration)
+            value = ops.sin(omega*tau+phase)
+            if self.mode == 'pulse':
+                value = value*ops.sin(math.pi/self.duration*tau)**2
+            return ops.where(active, value, 0.)
+        if tau < 0 or self.mode == 'pulse' and not 0 < tau < self.duration:
+            return 0.
+        value = math.sin(omega*tau+phase)
+        return value*math.sin(math.pi*tau/self.duration)**2 if self.mode == 'pulse' else value
+
+
+@dataclass(frozen=True)
 class Source:
     start: tuple[float, float]
     end: tuple[float, float] | None = None
     wavelength: float = 2.0
     amplitude: float = 1.0
     phase: float = 0.0
+    profile: str | None = None
+    time: SourceTime = SourceTime()
+    angle: float = 0.0
+    aperture: float = 12.0
+    waist_radius: float = 4.0
 
     def __post_init__(self):
+        if self.profile is None:
+            object.__setattr__(self, 'profile', 'line' if self.end is not None else 'point')
+        if self.profile not in ('point', 'line', 'uniform', 'gaussian'):
+            raise ConfigurationError('Unknown spatial source profile.')
+        if self.start is None or self.profile == 'line' and self.end is None or self.profile != 'line' and self.end is not None:
+            raise ConfigurationError('Only a line source has two endpoints.')
         for point in (self.start, self.end):
             if point is not None:
                 if len(point) != 2:
@@ -90,12 +150,30 @@ class Source:
         finite(self.wavelength, "Wavelength", positive=True)
         finite(self.amplitude, "Amplitude", minimum=0)
         finite(self.phase, "Phase")
+        finite(self.omega, 'Source angular frequency', positive=True)
+        if not isinstance(self.time, SourceTime):
+            raise ConfigurationError('A source needs an immutable SourceTime.')
+        self.time.validate(self.wavelength)
+        finite(self.angle, 'Source angle')
+        finite(self.aperture, 'Source aperture', positive=True)
+        finite(self.waist_radius, 'Source waist radius', positive=True)
+        if self.profile == 'gaussian' and self.waist_radius < 2*self.wavelength:
+            raise ConfigurationError('Gaussian waist radius must be at least two wavelengths.')
         if self.end == self.start:
             raise ConfigurationError("A line source must have distinct endpoints.")
 
     @property
     def omega(self):
         return 2 * math.pi / self.wavelength
+
+    @property
+    def effective_wavelength(self):
+        return 1/(1/self.wavelength+4/self.time.duration) if self.time.mode == 'pulse' else self.wavelength
+
+    @property
+    def amplitude_semantics(self):
+        return {'point': 'integrated_forcing', 'line': 'forcing_per_length',
+                'uniform': 'incident_field', 'gaussian': 'incident_field'}[self.profile]
 
 
 @dataclass(frozen=True)

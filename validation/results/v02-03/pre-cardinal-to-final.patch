@@ -1,0 +1,11 @@
+--- a/wave_sim2d/sources.py
++++ b/wave_sim2d/sources.py
+@@ -72,6 +72,8 @@
+ 
+ def prepare_beam(grid, source, n, gamma, border, walls, buffer_limit):
+     c, s = math.cos(source.angle), math.sin(source.angle)
++    c=0. if abs(c)<1e-14 else c
++    s=0. if abs(s)<1e-14 else s
+     extent = source.aperture/2 if source.profile == 'uniform' else 4*source.waist_radius
+     endpoints = [(source.start[0]-s*v, source.start[1]+c*v) for v in (-extent, extent)]
+     if any(not 2*grid.dx <= x <= grid.width-2*grid.dx or

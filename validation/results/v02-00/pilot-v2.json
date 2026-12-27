@@ -1,0 +1,206 @@
+{
+  "policy": {
+    "id": "V02-00-pilot-v2",
+    "scope": "CPU uniform finite-aperture feasibility at >=12 cells per upper-band wavelength; not beam product acceptance",
+    "domain": 48.0,
+    "source_center": [
+      24.0,
+      24.0
+    ],
+    "aperture": 32.0,
+    "wavelength": 2.0,
+    "start_time": 8.0,
+    "duration": 8.0,
+    "phase": 0.0,
+    "angles_degrees": [
+      0.0,
+      30.0
+    ],
+    "spacings": [
+      0.08333333333333333,
+      0.05555555555555555
+    ],
+    "courant": 0.5,
+    "end_time": 22.0,
+    "probe_normal": [
+      3.0,
+      5.0
+    ],
+    "probe_transverse": [
+      -0.75,
+      0.75
+    ],
+    "limits": {
+      "forward_relative_l2": 0.08,
+      "backward_to_forward_rms": 0.02,
+      "angle_error_degrees": 1.0,
+      "amplitude_scaling_relative_l2": 2e-05,
+      "counterwave_relative_l2": 0.0002,
+      "refinement_error_ratio": 0.8,
+      "inactive_force_max": 0.0
+    },
+    "rationale": {
+      "forward_relative_l2": "8% field-norm feasibility gate at 12/24 carrier cells; no phase/amplitude fit permitted",
+      "backward_to_forward_rms": "2% RMS (approximately -34 dB amplitude) separates a directional source from a bilateral line",
+      "angle_error_degrees": "1 degree from field-gradient orientation, stricter than the historical refraction demonstration",
+      "refinement_error_ratio": "At least 20% error reduction; expect second-order convergence before boundary/float32 error",
+      "linear_limits": "Float32 accumulation margin for doubling and an independently launched reverse packet",
+      "domain_window": "Central probes are outside the two-cell strip. Endpoints and outer walls cannot return before t=22; no border damping is used. Continuous onset and the pulse share retarded time.",
+      "resolution": "v1 at 12 carrier cells failed the unchanged 8% field limit. v2 uses 24/36 carrier cells: 12/18 cells at f_hi=f0+4/T=1. No numerical or metric limit is relaxed; v1 failure is retained."
+    }
+  },
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.12.12",
+  "numpy": "2.3.4",
+  "torch": "2.5.1",
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 1,
+  "engine_git_head": "6d2c9dc93662a0de1c141237a75410ef12c834f8",
+  "source_sha256": {
+    "validation/v02-pilot-v2.json": "cd565b9b7d0bf2a4b32a63ba2dcf78032edd6737a36f1cb94362efc6f171197a",
+    "validation/directional_pilot.py": "4d7e82d40d6ded0e8c75b4927e0d3bb32e3279dcd85cf194d4463417f59c540b",
+    "wave_sim2d/wave_simulation.py": "a279ea3be231ce926c1c35a4182c0de03977542ad70bf504e04ede4bc2820d14",
+    "wave_sim2d/config.py": "5b0c499a6358702c5e2bd39df8e6215fc9004faf73b9793c13505eed639607a9"
+  },
+  "sources_unchanged_during_run": true,
+  "cases": [
+    {
+      "dx": 0.08333333333333333,
+      "angle_degrees": 0.0,
+      "mode": "continuous",
+      "steps": 528,
+      "forward_relative_l2": 0.038786723347010096,
+      "backward_to_forward_rms": 0.0015762940026869735,
+      "measured_angle_degrees": 9.176900800602187e-08,
+      "angle_error_degrees": 9.176900800602187e-08,
+      "passed": true
+    },
+    {
+      "dx": 0.05555555555555555,
+      "angle_degrees": 0.0,
+      "mode": "continuous",
+      "steps": 792,
+      "forward_relative_l2": 0.021307584230659104,
+      "backward_to_forward_rms": 0.0007785866230809469,
+      "measured_angle_degrees": -1.855230126711833e-15,
+      "angle_error_degrees": 1.855230126711833e-15,
+      "passed": true
+    },
+    {
+      "dx": 0.08333333333333333,
+      "angle_degrees": 0.0,
+      "mode": "pulse",
+      "steps": 528,
+      "forward_relative_l2": 0.03167823302039882,
+      "backward_to_forward_rms": 0.0011606773692385969,
+      "measured_angle_degrees": 1.7267384684230014e-12,
+      "angle_error_degrees": 1.7267384684230014e-12,
+      "inactive_force_max": 0.0,
+      "amplitude_scaling_relative_l2": 1.6373417824619723e-07,
+      "counterwave_relative_l2": 8.303866127673915e-06,
+      "counterwave_crossed_probe_norm": 42.28512476277289,
+      "passed": true
+    },
+    {
+      "dx": 0.05555555555555555,
+      "angle_degrees": 0.0,
+      "mode": "pulse",
+      "steps": 792,
+      "forward_relative_l2": 0.014016747050682737,
+      "backward_to_forward_rms": 0.0005100237361089348,
+      "measured_angle_degrees": -8.38556720982216e-15,
+      "angle_error_degrees": 8.38556720982216e-15,
+      "inactive_force_max": 0.0,
+      "amplitude_scaling_relative_l2": 4.772685040957137e-07,
+      "counterwave_relative_l2": 2.194567683010431e-05,
+      "counterwave_crossed_probe_norm": 78.84673539964147,
+      "passed": true
+    },
+    {
+      "dx": 0.08333333333333333,
+      "angle_degrees": 30.0,
+      "mode": "continuous",
+      "steps": 528,
+      "forward_relative_l2": 0.04204258258185366,
+      "backward_to_forward_rms": 0.0014117792402949668,
+      "measured_angle_degrees": 30.16594022092577,
+      "angle_error_degrees": 0.1659402209257692,
+      "passed": true
+    },
+    {
+      "dx": 0.05555555555555555,
+      "angle_degrees": 30.0,
+      "mode": "continuous",
+      "steps": 792,
+      "forward_relative_l2": 0.0227891094907542,
+      "backward_to_forward_rms": 0.0006675313701312181,
+      "measured_angle_degrees": 30.078708311949445,
+      "angle_error_degrees": 0.07870831194944472,
+      "passed": true
+    },
+    {
+      "dx": 0.08333333333333333,
+      "angle_degrees": 30.0,
+      "mode": "pulse",
+      "steps": 528,
+      "forward_relative_l2": 0.03570059590218175,
+      "backward_to_forward_rms": 0.0012896451785270944,
+      "measured_angle_degrees": 30.157798116519402,
+      "angle_error_degrees": 0.1577981165194018,
+      "inactive_force_max": 0.0,
+      "amplitude_scaling_relative_l2": 4.1248302932578997e-07,
+      "counterwave_relative_l2": 3.2546643304150833e-06,
+      "counterwave_crossed_probe_norm": 42.33417809453728,
+      "passed": true
+    },
+    {
+      "dx": 0.05555555555555555,
+      "angle_degrees": 30.0,
+      "mode": "pulse",
+      "steps": 792,
+      "forward_relative_l2": 0.015776562498769957,
+      "backward_to_forward_rms": 0.0005708497341170314,
+      "measured_angle_degrees": 30.069671970738387,
+      "angle_error_degrees": 0.06967197073838705,
+      "inactive_force_max": 0.0,
+      "amplitude_scaling_relative_l2": 6.827913040342211e-07,
+      "counterwave_relative_l2": 3.8251666681555915e-06,
+      "counterwave_crossed_probe_norm": 77.51723105194084,
+      "passed": true
+    }
+  ],
+  "refinement": [
+    {
+      "angle_degrees": 0.0,
+      "mode": "continuous",
+      "error_ratio": 0.5493525204495423,
+      "passed": true
+    },
+    {
+      "angle_degrees": 0.0,
+      "mode": "pulse",
+      "error_ratio": 0.4424725028588817,
+      "passed": true
+    },
+    {
+      "angle_degrees": 30.0,
+      "mode": "continuous",
+      "error_ratio": 0.5420482779901916,
+      "passed": true
+    },
+    {
+      "angle_degrees": 30.0,
+      "mode": "pulse",
+      "error_ratio": 0.4419131417861239,
+      "passed": true
+    }
+  ],
+  "elapsed_seconds": 125.75062508304836,
+  "passed": true,
+  "limitations": [
+    "Central uniform-beam feasibility only; aperture diffraction and Gaussian profiles need V02-03.",
+    "No MPS, material, detector timing or native UI acceptance is implied."
+  ]
+}

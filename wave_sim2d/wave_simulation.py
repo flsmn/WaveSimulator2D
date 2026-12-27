@@ -9,6 +9,7 @@ import torch
 import torch.nn.functional as F
 from .measurements import Measurements
 from .config import BackendError, ConfigurationError, NumericalError, Grid, KERNEL_SCALE
+from .sources import PreparedBeam, DeviceBeam
 
 
 def resolve_device(requested="auto"):
@@ -73,6 +74,8 @@ class WaveSimulator2D:
         for obj in self.scene_objects:
             obj.bind(self.device, self.dt, self.dx)
         self._sources = []
+        self._beams = []
+        self._source_specs = ()
         self.measurements = Measurements(self.grid,self.device)
         self._prepared = False
         self.steps = 0
@@ -81,13 +84,17 @@ class WaveSimulator2D:
 
     @classmethod
     def from_scene(cls, scene, *, device="auto", initial_field=None):
+        if scene.resolution_errors:
+            raise ConfigurationError('Unresolved wall mask: '+' '.join(scene.resolution_errors))
         grid = scene.grid
         sim = cls(grid.nx, grid.ny, initial_field=initial_field, device=device, dx=grid.dx, dt=grid.dt,max_axis_cells=grid.max_axis_cells)
         sim.grid = grid
         sim.c.copy_(torch.tensor(scene.refractive_index.copy(), device=sim.device).reciprocal())
         sim.gamma.copy_(torch.tensor((scene.material_damping+scene.border_damping).copy(), device=sim.device))
         sim.walls |= torch.tensor(scene.walls.copy(), device=sim.device)
-        sim._sources = [(torch.tensor(s.indices.copy(), device=sim.device), torch.tensor(s.weights.copy(), device=sim.device), s.omega, s.amplitude, s.phase) for s in scene.sources]
+        sim._source_specs = scene.sources
+        sim._sources = [(torch.tensor(s.indices.copy(), device=sim.device), torch.tensor(s.weights.copy(), device=sim.device), s.omega, s.amplitude, s.phase, s.time) for s in scene.sources if not isinstance(s,PreparedBeam)]
+        sim._beams = [DeviceBeam(s,sim.device) for s in scene.sources if isinstance(s,PreparedBeam)]
         sim._prepared = True
         sim.reset()
         return sim
@@ -133,9 +140,15 @@ class WaveSimulator2D:
         if not self._prepared:
             # Legacy per-step damping conversion; not part of the calibrated material API.
             nxt += ((self.d*self.global_dampening)-1)*(self.u-self.u_prev)
-        for indices, weights, omega, amplitude, phase in self._sources:
-            force = amplitude*math.sin(omega*self.t+phase)*self.dt**2
+        for indices, weights, omega, amplitude, phase, timing in self._sources:
+            tau=self.t-timing.start_time
+            value=timing.signal(tau,omega,phase)
+            if value==0:
+                continue
+            force = amplitude*value*self.dt**2
             nxt.view(-1).index_add_(0, indices, weights*force/(1+half_damping.view(-1)[indices]))
+        for beam in self._beams:
+            beam.add(nxt,self.t,self.dt)
         nxt.masked_fill_(self.walls, 0)
         self.u_prev, self.u = self.u, nxt
         self.steps += 1
@@ -155,6 +168,10 @@ class WaveSimulator2D:
         result = self.u.detach().cpu().numpy().copy()
         result.setflags(write=False)
         return result
+
+    def source_statuses(self):
+        """Scheduled states at simulation time, independent of amplitude/device."""
+        return tuple(source.status(self.t) for source in self._source_specs)
 
     def get_field(self):
         return self.u

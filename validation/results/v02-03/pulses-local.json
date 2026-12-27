@@ -1,0 +1,356 @@
+{
+  "engine_version": "0.2.0.dev2",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "policy": {
+    "id": "V02-03-pulses-v1",
+    "established": "2026-10-20 before the pulse matrix runs",
+    "parent": "WaveStudio/validation/plans/V02_ACCEPTANCE_V1.md",
+    "profiles": [
+      "point",
+      "line",
+      "uniform",
+      "gaussian"
+    ],
+    "phases": [
+      0.3,
+      1.8707963267948966
+    ],
+    "cases": [
+      {
+        "duration": 8.0,
+        "spacings": [
+          0.08333333333333333,
+          0.041666666666666664
+        ]
+      },
+      {
+        "duration": 4.0,
+        "spacings": [
+          0.05555555555555555,
+          0.027777777777777776
+        ]
+      }
+    ],
+    "beam_angle_degrees": 30.0,
+    "local_angle_degrees": 0.0,
+    "start_time": 8.0,
+    "end_time": 24.0,
+    "limits": {
+      "waveform_relative_l2": 0.05,
+      "centroid_error": 0.2,
+      "reference_refinement_l2": 0.005
+    },
+    "reference": "Point/line: independently quadrature-integrated retarded 2D Green function; Gaussian: full propagating carrier angular spectrum with retarded compact plane components; uniform: analytic retarded plane in the central causally isolated region. No fitted amplitude, phase or delay."
+  },
+  "source_policy": {
+    "id": "V02-03-sources-v1",
+    "established": "2026-10-20 before production-source qualification runs",
+    "parent": "WaveStudio/validation/plans/V02_ACCEPTANCE_V1.md",
+    "wavelength": 2.0,
+    "amplitude": 1.0,
+    "phase": 0.3,
+    "start_time": 8.0,
+    "spacings": [
+      0.08333333333333333,
+      0.041666666666666664
+    ],
+    "courant": 0.5,
+    "angles_degrees": [
+      0.0,
+      30.0
+    ],
+    "uniform": {
+      "domain": 64.0,
+      "center": [
+        24.0,
+        32.0
+      ],
+      "aperture": 40.0,
+      "end_time": 24.0
+    },
+    "gaussian": {
+      "domain": 80.0,
+      "center": [
+        24.0,
+        40.0
+      ],
+      "waist_radius": 4.0,
+      "end_time": 32.0,
+      "profile_normal": [
+        4.0,
+        8.0,
+        12.0
+      ],
+      "profile_transverse": [
+        -12.0,
+        12.0
+      ],
+      "profile_samples": 289,
+      "profile_window": [
+        16.0,
+        32.0
+      ]
+    },
+    "probe_normal": [
+      3.0,
+      7.0
+    ],
+    "probe_transverse": [
+      -2.0,
+      2.0
+    ],
+    "reference": {
+      "method": "Composite Simpson over the full propagating scalar angular spectrum, with analytic integration over the declared time window; no runtime source quadrature is reused.",
+      "intervals": [
+        512,
+        1024
+      ],
+      "relative_refinement_limit": 0.005,
+      "profile_measurement": "Unfitted complex Fourier projection over t=16..32, including causal startup, for both production and independent reference. Peak/radius use the same windowed complex profiles; steady profiles are reported separately.",
+      "pulse_model": "Fixed carrier angular density exp(-(k_s*w0/2)^2); every propagating plane component uses the same compact temporal waveform retarded by r*cos(alpha)+s*sin(alpha). This is a scalar angular pulse, not a separable envelope times a frozen transverse Gaussian."
+    },
+    "limits": {
+      "uniform_field_l2": 0.05,
+      "angle_error_degrees": 1.0,
+      "backward_to_forward_rms": 0.02,
+      "gaussian_complex_l2": 0.05,
+      "gaussian_peak_absolute_error": 0.03,
+      "gaussian_radius_relative_error": 0.05,
+      "scaling_l2": 2e-05,
+      "superposition_l2": 0.0002,
+      "pulse_waveform_l2": 0.05,
+      "pulse_centroid_error": 0.2,
+      "cpu_mps_l2": 0.001
+    },
+    "scope": "Engine/API qualification. Editor profile controls and native pulse-state presentation remain V02-04; integrated resources remain V02-06. No gate relaxation from the parent policy."
+  },
+  "source_sha256": {
+    "validation/v02-pulses-v1.json": "eb3d096434d9140fc1436ed41ee6f708b647bd7f42a0a406f87f5e58388c87f8",
+    "validation/v02-sources-v1.json": "ac9726a7f8f5f37061d07b7de80b98a8fc3191ee6dfc02fedf26d4ea2bd8c84b",
+    "validation/source_matrix.py": "851d06fa951fd56c076435965db935f631ab3acf1c588dde4880e4d37da61f13",
+    "validation/source_pulses.py": "7cc5ad485e0f80dd88669a58cb0604f403b4a4767823323e9b4c3ce2e6ddcdbb",
+    "validation/source_qualification.py": "e4fba4b807f100dfe55f873b65d2c347d1810af96d676dea017082216a5eea51",
+    "wave_sim2d/__init__.py": "0c1f17e23cfda70255157e1c2b66fc44be34e06ca68ac9dbfb1b44e5ce7203b1",
+    "wave_sim2d/config.py": "1a167a5705a9f36866c838e8507ab58dd580c107b5caa37aefb27c41bd78ae11",
+    "wave_sim2d/dispersion.py": "a6f59730f7341f2882815d2a88227205039ed2eaa47779f6418fc7737176c76c",
+    "wave_sim2d/geometry.py": "a0059f027dd4f2cd3941b6eb0dc7414a3dadcec489c9da22ad28e01aa6e9325d",
+    "wave_sim2d/main.py": "192dc31c93d8927f40cfa1eb84a5abbec8fe8babefd242fd032be6e570422358",
+    "wave_sim2d/masks.py": "3a678c81b902e9bff11d8a7cafa9211248e108c646d1411a56938ecaad0e9725",
+    "wave_sim2d/measurements.py": "e6c959349d1eda708035e43100c988f583be8b3c3a6a79c03cb3fc663a478360",
+    "wave_sim2d/sources.py": "06a25351449af74b07f9284c80c5917c1bc0f0caa008187b47a20cc5ab098410",
+    "wave_sim2d/wave_simulation.py": "91c7d18513a728c9c95001d31c5987a8694d586e6af8585e8e850328e12b7afc",
+    "wave_sim2d/wave_visualizer.py": "9a0bb0a479e8b31ad8814ba41eb1fc4465a2588815a16ad032fef50050fde0fc"
+  },
+  "cases": [
+    {
+      "profile": "point",
+      "angle_degrees": 0.0,
+      "dx": 0.08333333333333333,
+      "duration": 8.0,
+      "phase": 0.3,
+      "waveform_relative_l2": 0.0352879521696229,
+      "centroid_error": 0.044561402253396665,
+      "reference_refinement_l2": 1.2367778211069899e-06,
+      "steps": 576,
+      "elapsed_seconds": 2.237811708007939,
+      "passed": true
+    },
+    {
+      "profile": "point",
+      "angle_degrees": 0.0,
+      "dx": 0.041666666666666664,
+      "duration": 8.0,
+      "phase": 0.3,
+      "waveform_relative_l2": 0.008784169171032257,
+      "centroid_error": 0.011036979968864102,
+      "reference_refinement_l2": 1.2214046836874759e-06,
+      "steps": 1152,
+      "elapsed_seconds": 26.53756066702772,
+      "passed": true
+    },
+    {
+      "profile": "point",
+      "angle_degrees": 0.0,
+      "dx": 0.08333333333333333,
+      "duration": 8.0,
+      "phase": 1.8707963267948966,
+      "waveform_relative_l2": 0.0352946657055202,
+      "centroid_error": 0.04458729588994359,
+      "reference_refinement_l2": 3.2044041759266564e-06,
+      "steps": 576,
+      "elapsed_seconds": 2.5014758339966647,
+      "passed": true
+    },
+    {
+      "profile": "point",
+      "angle_degrees": 0.0,
+      "dx": 0.041666666666666664,
+      "duration": 8.0,
+      "phase": 1.8707963267948966,
+      "waveform_relative_l2": 0.00878587211587127,
+      "centroid_error": 0.011043080205269007,
+      "reference_refinement_l2": 3.1566712300863125e-06,
+      "steps": 1152,
+      "elapsed_seconds": 25.968193541979417,
+      "passed": true
+    },
+    {
+      "profile": "point",
+      "angle_degrees": 0.0,
+      "dx": 0.05555555555555555,
+      "duration": 4.0,
+      "phase": 0.3,
+      "waveform_relative_l2": 0.01880374980226401,
+      "centroid_error": 0.01790888060074991,
+      "reference_refinement_l2": 9.763924798333165e-06,
+      "steps": 864,
+      "elapsed_seconds": 8.219869291002396,
+      "passed": true
+    },
+    {
+      "profile": "point",
+      "angle_degrees": 0.0,
+      "dx": 0.027777777777777776,
+      "duration": 4.0,
+      "phase": 0.3,
+      "waveform_relative_l2": 0.004689177454156626,
+      "centroid_error": 0.004460130522755179,
+      "reference_refinement_l2": 9.755860301811866e-06,
+      "steps": 1728,
+      "elapsed_seconds": 88.65820599999279,
+      "passed": true
+    },
+    {
+      "profile": "point",
+      "angle_degrees": 0.0,
+      "dx": 0.05555555555555555,
+      "duration": 4.0,
+      "phase": 1.8707963267948966,
+      "waveform_relative_l2": 0.018925086847979885,
+      "centroid_error": 0.018225608266398297,
+      "reference_refinement_l2": 2.4558382512929508e-05,
+      "steps": 864,
+      "elapsed_seconds": 7.415795832988806,
+      "passed": true
+    },
+    {
+      "profile": "point",
+      "angle_degrees": 0.0,
+      "dx": 0.027777777777777776,
+      "duration": 4.0,
+      "phase": 1.8707963267948966,
+      "waveform_relative_l2": 0.004721392684676351,
+      "centroid_error": 0.0045386674478073985,
+      "reference_refinement_l2": 2.4480624121381962e-05,
+      "steps": 1728,
+      "elapsed_seconds": 78.02113445900613,
+      "passed": true
+    },
+    {
+      "profile": "line",
+      "angle_degrees": 0.0,
+      "dx": 0.08333333333333333,
+      "duration": 8.0,
+      "phase": 0.3,
+      "waveform_relative_l2": 0.03794086183757707,
+      "centroid_error": 0.045527084909934956,
+      "reference_refinement_l2": 2.5217730431078596e-07,
+      "steps": 576,
+      "elapsed_seconds": 9.370104165980592,
+      "passed": true
+    },
+    {
+      "profile": "line",
+      "angle_degrees": 0.0,
+      "dx": 0.041666666666666664,
+      "duration": 8.0,
+      "phase": 0.3,
+      "waveform_relative_l2": 0.009449111317869057,
+      "centroid_error": 0.011278240915256532,
+      "reference_refinement_l2": 2.5227165090325616e-07,
+      "steps": 1152,
+      "elapsed_seconds": 54.69333158398513,
+      "passed": true
+    },
+    {
+      "profile": "line",
+      "angle_degrees": 0.0,
+      "dx": 0.08333333333333333,
+      "duration": 8.0,
+      "phase": 1.8707963267948966,
+      "waveform_relative_l2": 0.03794818786924181,
+      "centroid_error": 0.04555580277761706,
+      "reference_refinement_l2": 6.47448521566764e-07,
+      "steps": 576,
+      "elapsed_seconds": 15.497324833006132,
+      "passed": true
+    },
+    {
+      "profile": "line",
+      "angle_degrees": 0.0,
+      "dx": 0.041666666666666664,
+      "duration": 8.0,
+      "phase": 1.8707963267948966,
+      "waveform_relative_l2": 0.00945097123216669,
+      "centroid_error": 0.011285492597949087,
+      "reference_refinement_l2": 6.431507608448774e-07,
+      "steps": 1152,
+      "elapsed_seconds": 56.738705250027124,
+      "passed": true
+    },
+    {
+      "profile": "line",
+      "angle_degrees": 0.0,
+      "dx": 0.05555555555555555,
+      "duration": 4.0,
+      "phase": 0.3,
+      "waveform_relative_l2": 0.019230776527098408,
+      "centroid_error": 0.017941463288885018,
+      "reference_refinement_l2": 2.934214809328091e-06,
+      "steps": 864,
+      "elapsed_seconds": 22.29897170898039,
+      "passed": true
+    },
+    {
+      "profile": "line",
+      "angle_degrees": 0.0,
+      "dx": 0.027777777777777776,
+      "duration": 4.0,
+      "phase": 0.3,
+      "waveform_relative_l2": 0.0047971579682588895,
+      "centroid_error": 0.004469531440278729,
+      "reference_refinement_l2": 2.9321859561953507e-06,
+      "steps": 1728,
+      "elapsed_seconds": 87.60556799999904,
+      "passed": true
+    },
+    {
+      "profile": "line",
+      "angle_degrees": 0.0,
+      "dx": 0.05555555555555555,
+      "duration": 4.0,
+      "phase": 1.8707963267948966,
+      "waveform_relative_l2": 0.01935879689472267,
+      "centroid_error": 0.018289250837923987,
+      "reference_refinement_l2": 7.115216838711262e-06,
+      "steps": 864,
+      "elapsed_seconds": 12.627264208975248,
+      "passed": true
+    },
+    {
+      "profile": "line",
+      "angle_degrees": 0.0,
+      "dx": 0.027777777777777776,
+      "duration": 4.0,
+      "phase": 1.8707963267948966,
+      "waveform_relative_l2": 0.004829554561165044,
+      "centroid_error": 0.004555847123967283,
+      "reference_refinement_l2": 7.107700016192608e-06,
+      "steps": 1728,
+      "elapsed_seconds": 86.18839608301641,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "sources_unchanged_during_run": false
+}

@@ -1,0 +1,142 @@
+{
+  "date": "2026-10-20",
+  "engine_version": "0.2.0.dev2",
+  "studio_version": "0.2.0.dev3",
+  "hardware": "Apple M1 / 8 GiB / macOS 27.0.1 arm64",
+  "git_base": "6d2c9dc93662a0de1c141237a75410ef12c834f8",
+  "scope": "Source/API numerical qualification; CPU one Torch thread, overlapping CPU jobs, native MPS comparison. Elapsed times are not performance acceptance. Coarse continuous beam field failures are retained.",
+  "provenance_note": "Python imports source modules once; no dynamic reload occurs. Some raw reports record on-disk drift during later admission/cardinal hardening. Two reconstruction patches preserve the import-time modules. Both equivalence bridges compare every array/scalar for all 54 field, pulse, backend and sensitivity configurations against the final runtime. Raw reports and drift flags remain unchanged.",
+  "final_runtime_sha256": {
+    "wave_sim2d/__init__.py": "0c1f17e23cfda70255157e1c2b66fc44be34e06ca68ac9dbfb1b44e5ce7203b1",
+    "wave_sim2d/config.py": "1a167a5705a9f36866c838e8507ab58dd580c107b5caa37aefb27c41bd78ae11",
+    "wave_sim2d/dispersion.py": "a6f59730f7341f2882815d2a88227205039ed2eaa47779f6418fc7737176c76c",
+    "wave_sim2d/geometry.py": "44433fc9c2e4ee1a23e1ea2c0b93c63848fcb761b65305f94ab982ba653b5db6",
+    "wave_sim2d/main.py": "192dc31c93d8927f40cfa1eb84a5abbec8fe8babefd242fd032be6e570422358",
+    "wave_sim2d/masks.py": "3a678c81b902e9bff11d8a7cafa9211248e108c646d1411a56938ecaad0e9725",
+    "wave_sim2d/measurements.py": "e6c959349d1eda708035e43100c988f583be8b3c3a6a79c03cb3fc663a478360",
+    "wave_sim2d/sources.py": "b1e912dac28aa428d3355dac4e7d78114f909507d0d1ed36d43b1031b64a9837",
+    "wave_sim2d/wave_simulation.py": "91c7d18513a728c9c95001d31c5987a8694d586e6af8585e8e850328e12b7afc",
+    "wave_sim2d/wave_visualizer.py": "9a0bb0a479e8b31ad8814ba41eb1fc4465a2588815a16ad032fef50050fde0fc"
+  },
+  "artifacts": [
+    {
+      "path": "uniform.json",
+      "original_path": "local-results/v02-03/final/uniform.json",
+      "sha256": "44c7352df720c0f713f4f0b871828a5837efec351423a79b809f36d5b59b8e87",
+      "loaded_runtime_snapshot": "admission",
+      "equivalence_bridge": "admission-equivalence.json"
+    },
+    {
+      "path": "gaussian.json",
+      "original_path": "local-results/v02-03/final/gaussian.json",
+      "sha256": "153bd1f1d4a568ed6bf665edaecad95dea463ef8ff0902137fc0f968b882a363",
+      "loaded_runtime_snapshot": "admission",
+      "equivalence_bridge": "admission-equivalence.json"
+    },
+    {
+      "path": "pulses-local.json",
+      "original_path": "local-results/v02-03/final/pulses-local.json",
+      "sha256": "09316308ee2b849f4daafc4153af62472b2aaa6083c1ba4b405a14bff2b51c15",
+      "loaded_runtime_snapshot": "admission",
+      "equivalence_bridge": "admission-equivalence.json"
+    },
+    {
+      "path": "pulses-uniform.json",
+      "original_path": "local-results/v02-03/final/pulses-uniform.json",
+      "sha256": "25b2d0e0eaad197a1bf562e7706c9e83f61221cd1fc639677d01edfad26b6bf6",
+      "loaded_runtime_snapshot": "admission",
+      "equivalence_bridge": "admission-equivalence.json"
+    },
+    {
+      "path": "pulses-gaussian.json",
+      "original_path": "local-results/v02-03/final/pulses-gaussian.json",
+      "sha256": "d2b04f6ed2ba0d230b219d7611d20ac3c79f5374242c304b56fc9c2f64254afe",
+      "loaded_runtime_snapshot": "admission",
+      "equivalence_bridge": "admission-equivalence.json"
+    },
+    {
+      "path": "backend-final.json",
+      "original_path": "local-results/v02-03/final/backend-final.json",
+      "sha256": "25f156586fa4efe433512b44148eee37f81b770c06322ffd1dd207fc2df36f49",
+      "loaded_runtime_snapshot": "final",
+      "equivalence_bridge": null
+    },
+    {
+      "path": "uniform-half-dt.json",
+      "original_path": "local-results/v02-03/final/uniform-half-dt.json",
+      "sha256": "fb0a4117cec35afdd2225ba93000568f495112e80179eafc8c1d5d1402854d6f",
+      "loaded_runtime_snapshot": "cardinal",
+      "equivalence_bridge": "cardinal-equivalence.json"
+    },
+    {
+      "path": "gaussian-half-dt.json",
+      "original_path": "local-results/v02-03/final/gaussian-half-dt.json",
+      "sha256": "c0555b115bb4ae785fd5b18cb0f9eeb3c27c53eb26114ce3a88a306e21f21c01",
+      "loaded_runtime_snapshot": "cardinal",
+      "equivalence_bridge": "cardinal-equivalence.json"
+    },
+    {
+      "path": "uniform-domain-aperture.json",
+      "original_path": "local-results/v02-03/final/uniform-domain-aperture.json",
+      "sha256": "f2cacf49bb46b4d571e3a07282fe27314d20ce12c358a750116f1760637c4975",
+      "loaded_runtime_snapshot": "cardinal",
+      "equivalence_bridge": "cardinal-equivalence.json"
+    },
+    {
+      "path": "admission-equivalence.json",
+      "original_path": "local-results/v02-03/final/admission-equivalence.json",
+      "sha256": "0d721bc4e4c06a2d32247202b01ddc706dc3842611ba6270a1959e8d8125e060",
+      "loaded_runtime_snapshot": "final",
+      "equivalence_bridge": null
+    },
+    {
+      "path": "cardinal-equivalence.json",
+      "original_path": "local-results/v02-03/final/cardinal-equivalence.json",
+      "sha256": "420900953a4f506a22af7715e0a7ec31c45df90a924ca96d5e69b95e242f8c4e",
+      "loaded_runtime_snapshot": "final",
+      "equivalence_bridge": null
+    },
+    {
+      "path": "pre-admission-to-final.patch",
+      "sha256": "19865c7b0d52ae3d068660f3961e76c0e28e381f62a853aceb38c99d367336d1",
+      "scope": "Reverse apply to a temporary copy of final engine sources to reconstruct the recorded earlier runtime."
+    },
+    {
+      "path": "pre-cardinal-to-final.patch",
+      "sha256": "8f5e154f44bd84e877b1f44da230403bbfb880e92e06ad9e2717c1da245c128b",
+      "scope": "Reverse apply to a temporary copy of final engine sources to reconstruct the recorded earlier runtime."
+    }
+  ],
+  "validation_source_sha256": {
+    "validation/source_admission_equivalence.py": "17091fc06bc828eeb8a960a255cc8ec0fd896f7e89d92b0be93fc174f7cc6d02",
+    "validation/source_backend.py": "86b2c19a75c5bbd01fd5fc92f20adc69429f826cdba2aeabe5c9be7808158da9",
+    "validation/source_matrix.py": "851d06fa951fd56c076435965db935f631ab3acf1c588dde4880e4d37da61f13",
+    "validation/source_pulses.py": "7cc5ad485e0f80dd88669a58cb0604f403b4a4767823323e9b4c3ce2e6ddcdbb",
+    "validation/source_qualification.py": "e4fba4b807f100dfe55f873b65d2c347d1810af96d676dea017082216a5eea51"
+  },
+  "policy_sha256": {
+    "WaveSimulator2D/validation/v02-sources-v1.json": "ac9726a7f8f5f37061d07b7de80b98a8fc3191ee6dfc02fedf26d4ea2bd8c84b",
+    "WaveSimulator2D/validation/v02-pulses-v1.json": "eb3d096434d9140fc1436ed41ee6f708b647bd7f42a0a406f87f5e58388c87f8",
+    "WaveStudio/validation/plans/V02_ACCEPTANCE_V1.md": "6d3c91516154d6f0e9219cecefa1885f6c0e28fd403c89a1446258ea0b15c1b8"
+  },
+  "commands": [
+    "validation/source_qualification.py --profile uniform",
+    "validation/source_qualification.py --profile gaussian",
+    "validation/source_matrix.py --group local",
+    "validation/source_matrix.py --group uniform",
+    "validation/source_matrix.py --group gaussian",
+    "validation/source_backend.py OUTPUT",
+    "validation/source_qualification.py --profile uniform --spacing 0.08333333333333333 --courant 0.25",
+    "validation/source_qualification.py --profile gaussian --spacing 0.08333333333333333 --courant 0.25",
+    "validation/source_qualification.py --profile uniform --spacing 0.08333333333333333 --domain 96 --aperture 80",
+    "validation/source_admission_equivalence.py --before-directory RECONSTRUCTED_MODULES --output OUTPUT"
+  ],
+  "runtime_versions_observed_after_checks": {
+    "python": "3.12.12 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 20:07:49) [Clang 20.1.8 ]",
+    "numpy": "2.3.4",
+    "torch": "2.5.1",
+    "scipy": "1.18.1"
+  },
+  "runtime_environment_note": "Same editable environment throughout; no dependency installs during these runs.",
+  "spatial_refinement_check": "All four fine field errors are strictly below their coarse counterparts; all coarse absolute gates remain failed."
+}

@@ -46,3 +46,33 @@ Selected results live in [results/](results/). [manifest.json](results/manifest.
 Retained evidence includes historical physical acceptance and its initial failure, the T02 diagnostic, initial source failures, the wider source protocol, the unresolved volume follow-up and the original-engine comparison. Superseded intermediate runs remain accessible through pinned Git links in the studies.
 
 Small deterministic regression inputs live in [tests/fixtures/](../tests/fixtures/). New local results stay untracked until deliberately selected with a version, scope, environment and provenance. Never replace a failed report with a later passing result under the same identity.
+
+## Version 0.2 foundation
+
+[V02_SOURCE_PILOT.md](../docs/V02_SOURCE_PILOT.md) derives the validation-only directional
+source. Run `python validation/directional_pilot.py --output local-results/v02-pilot.json`
+for the frozen v2 policy (24/36 carrier cells). The retained v1 report records the
+failed 12-cell field gate without widening its thresholds. The [combined report](../../WaveStudio/validation/V02_00_RESULTS.md)
+separates feasibility from later Gaussian, aperture, lens and native acceptance.
+
+## Version 0.2 production sources
+
+`source_qualification.py` runs uniform/Gaussian continuum field checks under the
+frozen `v02-sources-v1.json`. `source_matrix.py --group local|uniform|gaussian`
+runs `v02-pulses-v1.json`: both phases, two durations and both specified grids.
+`source_backend.py OUTPUT` compares all eight source/time combinations on native
+CPU/MPS. Source fields and references are compared without gain/phase/delay fits.
+The coarse continuous field cases fail the unchanged 5% gate; finer grids pass.
+Selected results, reconstruction/equivalence details and open acceptance are in
+[the V02-03 report](../../WaveStudio/validation/V02_03_RESULTS.md). These runners
+are not native editor, bundle, maximum-resource or GUI-latency acceptance.
+
+## V02-05 lens family
+
+`validation/v02-lenses-v1.json` instantiates the unchanged A02-04 parent limits.
+`validation/lens_qualification.py --output local-results/v02-05/lenses.json`
+first calibrates/refines the independent volume reference, then compares both
+positive/negative fields and dx/dt/domain/window sensitivity. The production gates
+currently return nonzero. Selected reports and the common-partition equivalence
+bridge are under `results/v02-05`; [companion results](../../WaveStudio/validation/V02_05_RESULTS.md)
+explain scope and failures. Old larger-lens reference failures are not superseded.

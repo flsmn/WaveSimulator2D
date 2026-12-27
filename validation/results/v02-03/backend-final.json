@@ -1,0 +1,84 @@
+{
+  "engine_version": "0.2.0.dev2",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "mps_available": true,
+  "cases": [
+    {
+      "profile": "point",
+      "mode": "continuous",
+      "largest_relative_l2": 1.8210517964689643e-06,
+      "steps": 256,
+      "source_buffer_bytes": 192,
+      "passed": true
+    },
+    {
+      "profile": "point",
+      "mode": "pulse",
+      "largest_relative_l2": 2.7520086405274924e-06,
+      "steps": 256,
+      "source_buffer_bytes": 192,
+      "passed": true
+    },
+    {
+      "profile": "line",
+      "mode": "continuous",
+      "largest_relative_l2": 1.8897187601396581e-06,
+      "steps": 256,
+      "source_buffer_bytes": 1728,
+      "passed": true
+    },
+    {
+      "profile": "line",
+      "mode": "pulse",
+      "largest_relative_l2": 2.591370275695226e-06,
+      "steps": 256,
+      "source_buffer_bytes": 1728,
+      "passed": true
+    },
+    {
+      "profile": "uniform",
+      "mode": "continuous",
+      "largest_relative_l2": 1.8641421775100753e-06,
+      "steps": 256,
+      "source_buffer_bytes": 94816,
+      "passed": true
+    },
+    {
+      "profile": "uniform",
+      "mode": "pulse",
+      "largest_relative_l2": 3.1368124382424867e-06,
+      "steps": 256,
+      "source_buffer_bytes": 94816,
+      "passed": true
+    },
+    {
+      "profile": "gaussian",
+      "mode": "continuous",
+      "largest_relative_l2": 1.97105691768229e-06,
+      "steps": 256,
+      "source_buffer_bytes": 1030656,
+      "passed": true
+    },
+    {
+      "profile": "gaussian",
+      "mode": "pulse",
+      "largest_relative_l2": 2.9804587029502727e-06,
+      "steps": 256,
+      "source_buffer_bytes": 1030656,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "source_sha256": {
+    "/Users/sebastian/Documents/VSCode/WaveStudioApp/WaveSimulator2D/wave_sim2d/__init__.py": "0c1f17e23cfda70255157e1c2b66fc44be34e06ca68ac9dbfb1b44e5ce7203b1",
+    "/Users/sebastian/Documents/VSCode/WaveStudioApp/WaveSimulator2D/wave_sim2d/config.py": "1a167a5705a9f36866c838e8507ab58dd580c107b5caa37aefb27c41bd78ae11",
+    "/Users/sebastian/Documents/VSCode/WaveStudioApp/WaveSimulator2D/wave_sim2d/dispersion.py": "a6f59730f7341f2882815d2a88227205039ed2eaa47779f6418fc7737176c76c",
+    "/Users/sebastian/Documents/VSCode/WaveStudioApp/WaveSimulator2D/wave_sim2d/geometry.py": "44433fc9c2e4ee1a23e1ea2c0b93c63848fcb761b65305f94ab982ba653b5db6",
+    "/Users/sebastian/Documents/VSCode/WaveStudioApp/WaveSimulator2D/wave_sim2d/main.py": "192dc31c93d8927f40cfa1eb84a5abbec8fe8babefd242fd032be6e570422358",
+    "/Users/sebastian/Documents/VSCode/WaveStudioApp/WaveSimulator2D/wave_sim2d/masks.py": "3a678c81b902e9bff11d8a7cafa9211248e108c646d1411a56938ecaad0e9725",
+    "/Users/sebastian/Documents/VSCode/WaveStudioApp/WaveSimulator2D/wave_sim2d/measurements.py": "e6c959349d1eda708035e43100c988f583be8b3c3a6a79c03cb3fc663a478360",
+    "/Users/sebastian/Documents/VSCode/WaveStudioApp/WaveSimulator2D/wave_sim2d/sources.py": "b1e912dac28aa428d3355dac4e7d78114f909507d0d1ed36d43b1031b64a9837",
+    "/Users/sebastian/Documents/VSCode/WaveStudioApp/WaveSimulator2D/wave_sim2d/wave_simulation.py": "91c7d18513a728c9c95001d31c5987a8694d586e6af8585e8e850328e12b7afc",
+    "/Users/sebastian/Documents/VSCode/WaveStudioApp/WaveSimulator2D/wave_sim2d/wave_visualizer.py": "9a0bb0a479e8b31ad8814ba41eb1fc4465a2588815a16ad032fef50050fde0fc"
+  }
+}

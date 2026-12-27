@@ -60,3 +60,17 @@ Aus dem Engine-Repository, Python 3.12 mit installierter Engine und Prüfextra `
 Die ersten beiden Befehle liefern derzeit wegen offener Kriterien einen Fehlerstatus. CPU-Laufzeit und Speicherbedarf sind deutlich höher als bei den Kernprüfungen. SciPy wird ausdrücklich aus der Desktop-Paketierung ausgeschlossen; die Kern-Engine und die App benötigen diese neue Prüfabhängigkeit nicht.
 
 Offen bleiben: Ursachen der Linien-Fenster-/Randabhängigkeit, passende endliche Messdefinition/Referenz, weitere Qualifikation der Linsenreferenz, unabhängige endliche Doppelspaltreferenz, dritte gezielte Engine-Rasterstufe für Spalt/Linse sowie getrennte Zeit-/Rand-/Geometrie-/Peak-Unsicherheit. Erst danach quantitative Preset-Aussagen und eine aus der jeweiligen Interferenzmessung abgeleitete Phasenforderung freigeben. Historische v1-PASS-Berichte bleiben unverändert.
+
+## 5. V02-05: neue λ=2-Linsenfälle
+
+Die unabhängige Volumenreferenz besteht für die neuen positiven/negativen
+R=±12, t=2, Apertur=8-Fälle die A02-04-Voraussetzungen: Zylinderfehler 0,0192 %,
+letzte Referenz-Rasteränderung 0,121 % / 0,216 %, kleine Flächenbruch-Sensitivität
+und Residuen unter 1e-9. Das qualifiziert nicht den historischen größeren
+λ=0.8-Linsenfall oben und schließt dessen 0,5-%-Referenzkriterium nicht.
+
+Produktionsfelder bei dx=1/12 → 1/24 weichen 23,17 % → 9,25 % (positiv) bzw.
+25,82 % → 12,25 % (negativ) von der Referenz ab. Raster-, dt-, Gebiet- und
+Fenstersensitivität verfehlen ebenfalls ihre unveränderten Grenzen. A02-04 bleibt
+offen. Die neue gemeinsame Linsengeometrie ist geometrisch/funktional geprüft;
+Backendgleichheit ist keine Feldgenauigkeitsfreigabe. [Vollständige Nachweise](../../WaveStudio/validation/V02_05_RESULTS.md).

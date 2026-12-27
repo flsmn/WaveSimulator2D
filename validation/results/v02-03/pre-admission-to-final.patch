@@ -1,0 +1,50 @@
+--- a/wave_sim2d/geometry.py
++++ b/wave_sim2d/geometry.py
+@@ -116,9 +116,15 @@
+         if source.end is None:
+             points = [(source.start, 1.0)]
+         else:
++            # Reject distant/invalid endpoints and reserve quadrature staging
++            # before creating the samples or accumulating sparse weights.
++            _point_weights(grid, source.start)
++            _point_weights(grid, source.end)
+             length = math.dist(source.start, source.end)
+             count = max(2, math.ceil(length/grid.dx*2)+1)
+-            points = [(tuple(a+(b-a)*t for a,b in zip(source.start, source.end)), length/(count-1)*(0.5 if i in (0,count-1) else 1)) for i,t in enumerate(np.linspace(0,1,count))]
++            if source_bytes+count*4*64 > source_buffer_limit_bytes:
++                raise ConfigurationError('Line quadrature staging exceeds the source buffer budget.')
++            points = ((tuple(a+(b-a)*t for a,b in zip(source.start, source.end)), length/(count-1)*(0.5 if i in (0,count-1) else 1)) for i,t in enumerate(np.linspace(0,1,count)))
+         for point, measure in points:
+             for index, weight in _point_weights(grid, point):
+                 weights[index] = weights.get(index, 0.0) + weight*measure/grid.dx**2
+--- a/wave_sim2d/sources.py
++++ b/wave_sim2d/sources.py
+@@ -72,6 +72,8 @@
+ 
+ def prepare_beam(grid, source, n, gamma, border, walls, buffer_limit):
+     c, s = math.cos(source.angle), math.sin(source.angle)
++    c=0. if abs(c)<1e-14 else c
++    s=0. if abs(s)<1e-14 else s
+     extent = source.aperture/2 if source.profile == 'uniform' else 4*source.waist_radius
+     endpoints = [(source.start[0]-s*v, source.start[1]+c*v) for v in (-extent, extent)]
+     if any(not 2*grid.dx <= x <= grid.width-2*grid.dx or
+@@ -82,11 +84,17 @@
+     x1=min(grid.nx-1,math.ceil(max(x for x,y in endpoints)/grid.dx)+2)
+     y0=max(1,math.floor(min(y for x,y in endpoints)/grid.dx)-2)
+     y1=min(grid.ny-1,math.ceil(max(y for x,y in endpoints)/grid.dx)+2)
++    row_bytes=max(1,x1-x0)*256
++    if row_bytes>buffer_limit:
++        raise ConfigurationError('Beam raster workspace exceeds the source buffer budget.')
+     columns=(np.arange(x0,x1)+.5)*grid.dx-source.start[0]
+     targets, neighbours, coefficients = [], [], []
+     count = 0
+-    for lo in range(y0,y1,64):
+-        hi=min(y1,lo+64)
++    tile_height=min(64,max(1,buffer_limit//(2*row_bytes)))
++    for lo in range(y0,y1,tile_height):
++        hi=min(y1,lo+tile_height)
++        if count*128+(hi-lo)*row_bytes>buffer_limit:
++            raise ConfigurationError('Beam raster and sparse support exceed the source buffer budget.')
+         rows=((np.arange(lo,hi)+.5)*grid.dx-source.start[1])[:,None]
+         r=c*columns+s*rows; tangent=-s*columns+c*rows
+         iy,ix=np.broadcast_arrays(np.arange(lo,hi)[:,None],np.arange(x0,x1)[None,:])

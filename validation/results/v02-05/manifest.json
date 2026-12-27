@@ -1,0 +1,70 @@
+{
+  "date": "2026-10-20",
+  "engine_version": "0.2.0.dev3",
+  "application_version": "0.2.0.dev5",
+  "git_base": "6d2c9dc93662a0de1c141237a75410ef12c834f8",
+  "scope": "Shared lens geometry and independent A02-04 reference/production qualification. Reference prerequisites pass; all production gates fail and remain open.",
+  "artifacts": [
+    {
+      "path": "geometry-equivalence.json",
+      "sha256": "ed0c727ae08b0e2e96fb1bb11acbd48bf29d5071567ac62828fec0f13f5261fd"
+    },
+    {
+      "path": "import-time-lenses.py.txt",
+      "sha256": "3a2d7d611c29c73eabf651d308ccaba6eea728b6a6523cc6e2111536e13657db"
+    },
+    {
+      "path": "lens-qualification.json",
+      "sha256": "6325c6f456a4274cb337efbd746272bd81588ea88f6844851ccbfc7b2cb1e966"
+    },
+    {
+      "path": "reference-initial.json",
+      "sha256": "dae87e72bfabf39ab667ef3073f208e61a2e81a576999e8b18be12df7cd6ae92"
+    },
+    {
+      "path": "reference-runner.py.txt",
+      "sha256": "448b6c5751ec6571e80a66b170c5092400a003a605456e02ada7ea503e4eb90f"
+    }
+  ],
+  "final_source_sha256": {
+    "wave_sim2d/__init__.py": "1e1cf7c05ae7abe55882d61baa1b4dee5244c6bd126ef6a05baacea68c3ca58e",
+    "wave_sim2d/config.py": "1a167a5705a9f36866c838e8507ab58dd580c107b5caa37aefb27c41bd78ae11",
+    "wave_sim2d/dispersion.py": "a6f59730f7341f2882815d2a88227205039ed2eaa47779f6418fc7737176c76c",
+    "wave_sim2d/geometry.py": "4e38e94a27e1c229d40ba6d9c3bd383c2f67931b88f6fd8ae893a698b3a8ec8e",
+    "wave_sim2d/lenses.py": "1d404bf92d33f84864712691e8d5d1e337a3065528b05f635b5d56de1debc025",
+    "wave_sim2d/main.py": "192dc31c93d8927f40cfa1eb84a5abbec8fe8babefd242fd032be6e570422358",
+    "wave_sim2d/masks.py": "3a678c81b902e9bff11d8a7cafa9211248e108c646d1411a56938ecaad0e9725",
+    "wave_sim2d/measurements.py": "e6c959349d1eda708035e43100c988f583be8b3c3a6a79c03cb3fc663a478360",
+    "wave_sim2d/sources.py": "b1e912dac28aa428d3355dac4e7d78114f909507d0d1ed36d43b1031b64a9837",
+    "wave_sim2d/wave_simulation.py": "91c7d18513a728c9c95001d31c5987a8694d586e6af8585e8e850328e12b7afc",
+    "wave_sim2d/wave_visualizer.py": "9a0bb0a479e8b31ad8814ba41eb1fc4465a2588815a16ad032fef50050fde0fc",
+    "pyproject.toml": "57a338d0d2a1f58a01f403c38ee638d5302c6e938a455e5ec535990a1b5e2a48",
+    "validation/v02-lenses-v1.json": "83e1dbda97f902b4a32a33c1e7d679dd6bb4c8e835d835279e7cffa6edc7ebe7",
+    "validation/lens_qualification.py": "8d0f2ebc4b2845c63f944e54f84d4f74b2cce474a764b685d80daf3479ab2899",
+    "validation/lens_geometry_equivalence.py": "d2eadbe90fbfb23d49410fa0f568a6947e5696e75ef24fd8f48d169f3b0fe7a4",
+    "validation/helmholtz_volume.py": "fa5a02d0ec03633f5e120f971752d8dd601a6d3f27ea9b899b81ebc14b3de954"
+  },
+  "test_sha256": {
+    "tests/test_core.py": "23d4a11a4668673f2c085dba0c88df77be5745dabb95ad1776e6b1a03a19f7c2",
+    "tests/test_directional_pilot.py": "c514a47a21cc8fdb71465eb93cced0074d0b82b117d834b1bcc8b7456fa44133",
+    "tests/test_dispersion.py": "8e3733c514b8187856480a797f9a23213db1236943599f8f62a4bdb92e5f8e10",
+    "tests/test_grid_budget.py": "b6b62ef84418333af64fb8f951034717e40e3b35cbff273d4c5e4dc58981640c",
+    "tests/test_legacy_compatibility.py": "22b770bb9a8192ab292e93aeb0bb39a5ccaf419799cbf1598a76e335f41b2460",
+    "tests/test_lenses.py": "5bf2a35a5e88cfa6425ce94503247ee2449c0bc888f64b51d14438bc9942ae29",
+    "tests/test_masks.py": "98146c418bbcde87c049480954df6d012a1d194be6a8a11968899b236a0a09d8",
+    "tests/test_measurements.py": "07c745faf2872e9968cfc27072b770306d0c80af48c6b40c10c65c543a6ab00d",
+    "tests/test_raster_bounds.py": "3d92223eaccdbcb75506bd22df97947320f59a814f8f85579e3a1a50e665cd79",
+    "tests/test_sources.py": "8053a157fdcaefb41a9899ea737faa7d6ed6e1320812a52808ed40a16916081b",
+    "tests/test_validation_references.py": "dd34645942318266ce0c45c78b6eee7ad3d98b6cf5b4e6b9a8057c2faade565b",
+    "tests/test_volume_reference.py": "80b46795ae8181da765e1550b5e75c43bb12d201314951a07cfd3df6c4fa297b"
+  },
+  "provenance": "Initial reference completed before NumPy integer coordinates rejected production setup. Reference runner snapshot is verified by original hash; reference function/helper ASTs match the repaired runner. Completed reference reused by hash. After optical runs common transverse sampling hardened thin menisci; eight exact contour/prepared-array/scalar bridges preserve both qualification scenes at all grids/domains. Removing two blank EOF lines is the only other runtime difference. Raw reports retain their actual source hashes.",
+  "commands": [
+    "../WaveStudio/.venv/bin/python validation/lens_qualification.py --output local-results/v02-05/lens-qualification.json",
+    "../WaveStudio/.venv/bin/python validation/lens_qualification.py --reference local-results/v02-05/lens-qualification.json --output local-results/v02-05/lens-qualification-final.json",
+    "../WaveStudio/.venv/bin/python validation/lens_geometry_equivalence.py"
+  ],
+  "reference_passed": true,
+  "production_passed": false,
+  "geometry_bridge_passed": true
+}

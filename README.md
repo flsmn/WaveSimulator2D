@@ -4,13 +4,14 @@
 
 WaveSimulator2D is the numerical engine behind [Wave Studio](https://github.com/flsmn/WaveStudio), the companion desktop editor. It also runs independently as a Python library, without Qt, OpenCV or a graphical environment. Scenes are prepared with NumPy and advanced with PyTorch on a selected compute device.
 
-The current package is **`wave-simulator-2d==0.1.0.dev5`**, imported as **`wave_sim2d`**, and requires **Python 3.12**. This repository is an actively developed fork of [0x23/WaveSimulator2D](https://github.com/0x23/WaveSimulator2D), retaining its history and legacy examples. The current calibrated model changes several historical numerical conventions; old screenshots, benchmarks and compatibility reports are not current accuracy or performance guarantees.
+The current package is **`wave-simulator-2d==0.2.0.dev3`**, imported as **`wave_sim2d`**, and requires **Python 3.12**. This repository is an actively developed fork of [0x23/WaveSimulator2D](https://github.com/0x23/WaveSimulator2D), retaining its history and legacy examples. The current calibrated model changes several historical numerical conventions; old screenshots, benchmarks and compatibility reports are not current accuracy or performance guarantees.
 
 ## Features
 
 - **Scalar finite-difference solver:** a calibrated nine-point spatial stencil, centred time stepping, float32 state and physical-rate damping.
-- **Static scenes:** rectangular or polygonal refractive materials, rectangular opaque walls, a biconvex lens contour helper and a damped outer border.
-- **Coherent excitation:** additive sinusoidal point and finite line sources with explicit wavelength, amplitude and phase, using spatially normalized forcing.
+- **Static scenes:** rectangular or polygonal refractive materials, rectangular opaque walls, transformed binary wall/material masks, shared plane/spherical lens geometry with an unchanged legacy biconvex contour and a damped outer border.
+- **Lens family:** positive/negative circular and plane-surface configurations with bounded common-partition contours. [Lens API and retained optical failures](docs/LENSES_0.2.md).
+- **Coherent excitation:** additive point/finite-line forcing and experimental directional uniform/Gaussian incident fields; shared continuous or compact Hann-pulse timing. [Source API and qualification limits](docs/SOURCES_0.2.md).
 - **Passive measurements:** finite-window mean field-square profiles and live signed field samples, with physical coordinates and sampling metadata.
 - **Explicit lifecycle:** deterministic scene preparation, exact step counts, complete reset and owned read-only CPU snapshots.
 - **Backend selection:** CPU and Apple MPS paths, plus an explicit engine-level CUDA option subject to hardware validation.
@@ -24,7 +25,7 @@ The original [0x23/WaveSimulator2D](https://github.com/0x23/WaveSimulator2D) pro
 
 The table compares the original CuPy implementation preserved at [`16de78f`](https://github.com/flsmn/WaveSimulator2D/tree/16de78f7dd308f93fbd681fbafcbf7d2fc90b03a) with this fork's current supported prepared-scene API. It describes that fixed baseline rather than making claims about future upstream changes.
 
-| Area | Original CuPy implementation | Current fork (`0.1.0.dev5`) |
+| Area | Original CuPy implementation | Current fork (`0.2.0.dev3`) |
 | --- | --- | --- |
 | Compute runtime | CuPy and CUDA-oriented GPU execution | PyTorch with explicit CPU, MPS and CUDA selection; CUDA hardware acceptance remains pending |
 | Scene API | Mutable scene objects render coefficients and modify the field during updates | Validated static configuration and read-only prepared scenes, with solver-owned device state; legacy objects retained separately |
@@ -52,6 +53,27 @@ For four homogeneous sine-mode cases (`n=1` and `n=1.5`, nearly axial and diagon
 These values identify a correction to the declared speed scale. They do not mean every historical field had a 44% error. After the analytic time mapping `t_current = sqrt(0.316) * t_baseline`, the relative L2 field differences after 180 steps are only **6.38e-7 to 1.27e-6**, with maximum absolute difference **1.85e-6** for unit initial amplitude. This shows that the homogeneous recurrence remains closely related after unit calibration.
 
 The retained report was generated with engine `0.1.0.dev4`; dev5 adds signed probe samples without changing the solver stencil. Reproduce the comparison with the current checkout using `python validation/compare_original.py --output /tmp/wave-original-comparison.json`. The test uses CPU/float32, one Torch thread, matched interiors and no sources, damping or internal walls. It bypasses the historical initial-field shape assertion while preserving the historical update. It establishes neither a GPU speedup nor a complete old/new comparison of slit, lens, source or boundary accuracy. See [methods and error definitions](docs/ERROR_METRICS.md) and the [open quantitative findings](docs/QUANTITATIVE_PROGRESS.md).
+
+## Binary mask API
+
+Use `wave_sim2d.masks.RasterMask` in the ordered `materials` or `walls` stream:
+
+```python
+from wave_sim2d.masks import RasterMask
+
+# Row zero is the image top. Values are occupied/empty, without alpha blending.
+pixels = np.array([[True, False], [True, True]], dtype=bool)
+wall = RasterMask(pixels, x=16, y=16, width=4, height=4, mode="wall")
+scene = prepare_scene(grid, walls=(wall,))
+# Inspect scene.resolution_errors before solver creation.
+```
+
+The example assumes NumPy, a validated `grid` and `prepare_scene` as in the quick
+start below. Material mode supplies `refractive_index` and `damping_rate` and
+replaces both coefficients only at occupied pixels. Masks use transformed
+cell-centre sampling and conservative wall-resolution guards; see [MODEL.md](docs/MODEL.md).
+The legacy `StaticImageScene` colour-channel API remains outside this supported
+mask path. The new [source/pulse API](docs/SOURCES_0.2.md) is implemented; coarse beam field qualification remains open. Two-surface lens runtime APIs remain future work.
 
 ## Installation
 

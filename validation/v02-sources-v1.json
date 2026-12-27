@@ -1,0 +1,22 @@
+{
+  "id": "V02-03-sources-v1",
+  "established": "2026-10-20 before production-source qualification runs",
+  "parent": "WaveStudio/validation/plans/V02_ACCEPTANCE_V1.md",
+  "wavelength": 2.0, "amplitude": 1.0, "phase": 0.3, "start_time": 8.0,
+  "spacings": [0.08333333333333333, 0.041666666666666664],
+  "courant": 0.5, "angles_degrees": [0.0, 30.0],
+  "uniform": {"domain": 64.0, "center": [24.0,32.0], "aperture": 40.0, "end_time": 24.0},
+  "gaussian": {"domain": 80.0, "center": [24.0,40.0], "waist_radius": 4.0, "end_time": 32.0,
+               "profile_normal": [4.0,8.0,12.0], "profile_transverse": [-12.0,12.0],
+               "profile_samples": 289, "profile_window": [16.0,32.0]},
+  "probe_normal": [3.0,7.0], "probe_transverse": [-2.0,2.0],
+  "reference": {"method": "Composite Simpson over the full propagating scalar angular spectrum, with analytic integration over the declared time window; no runtime source quadrature is reused.",
+                "intervals": [512,1024], "relative_refinement_limit": 0.005,
+                "profile_measurement": "Unfitted complex Fourier projection over t=16..32, including causal startup, for both production and independent reference. Peak/radius use the same windowed complex profiles; steady profiles are reported separately.",
+                "pulse_model": "Fixed carrier angular density exp(-(k_s*w0/2)^2); every propagating plane component uses the same compact temporal waveform retarded by r*cos(alpha)+s*sin(alpha). This is a scalar angular pulse, not a separable envelope times a frozen transverse Gaussian."},
+  "limits": {"uniform_field_l2": 0.05, "angle_error_degrees": 1.0, "backward_to_forward_rms": 0.02,
+             "gaussian_complex_l2": 0.05, "gaussian_peak_absolute_error": 0.03, "gaussian_radius_relative_error": 0.05,
+             "scaling_l2": 0.00002, "superposition_l2": 0.0002, "pulse_waveform_l2": 0.05,
+             "pulse_centroid_error": 0.2, "cpu_mps_l2": 0.001},
+  "scope": "Engine/API qualification. Editor profile controls and native pulse-state presentation remain V02-04; integrated resources remain V02-06. No gate relaxation from the parent policy."
+}

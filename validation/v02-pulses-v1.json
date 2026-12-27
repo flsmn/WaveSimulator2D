@@ -1,0 +1,14 @@
+{
+  "id": "V02-03-pulses-v1",
+  "established": "2026-10-20 before the pulse matrix runs",
+  "parent": "WaveStudio/validation/plans/V02_ACCEPTANCE_V1.md",
+  "profiles": ["point","line","uniform","gaussian"],
+  "phases": [0.3,1.8707963267948966],
+  "cases": [{"duration":8.0,"spacings":[0.08333333333333333,0.041666666666666664]},
+            {"duration":4.0,"spacings":[0.05555555555555555,0.027777777777777776]}],
+  "beam_angle_degrees":30.0,
+  "local_angle_degrees":0.0,
+  "start_time":8.0,"end_time":24.0,
+  "limits":{"waveform_relative_l2":0.05,"centroid_error":0.2,"reference_refinement_l2":0.005},
+  "reference":"Point/line: independently quadrature-integrated retarded 2D Green function; Gaussian: full propagating carrier angular spectrum with retarded compact plane components; uniform: analytic retarded plane in the central causally isolated region. No fitted amplitude, phase or delay."
+}

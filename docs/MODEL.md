@@ -39,3 +39,54 @@ Polygon rasterization now evaluates only its padded bounding box. The coordinate
 ### Explicit grid axis budget (dev4)
 
 `Grid(..., max_axis_cells=4096)` preserves the previous default while permitting a caller-selected axis admission budget. `WaveSimulator2D.from_scene` propagates it into solver construction; the legacy constructor also accepts this keyword. This metadata does not change the numerical method. The desktop application separately enforces its configured numerical-buffer budget before raster allocation.
+
+## Version 0.2 preparation (V02-00)
+
+The [directional-source derivation and CPU feasibility pilot](V02_SOURCE_PILOT.md)
+fix the scalar commutator, temporal placement, independent plane reference and
+predeclared feasibility limits. The [Studio 0.2 contract](../../WaveStudio/docs/CONTRACT_0.2.md)
+fixes the planned source/time, mask, lens and migration semantics. These are
+versioned implementation contracts; they do not extend the installed v1 API or
+qualify Gaussian sources, arbitrary lenses or new backends by themselves.
+
+## Binary raster masks (0.2.0.dev1 / V02-02)
+
+`wave_sim2d.masks.RasterMask` owns a read-only copied boolean array, row zero at
+the image top, at most 2048 pixels per axis. It specifies centre, positive
+physical width/height, counterclockwise radians and wall/material mode. The
+rotated extent must fit the domain. Qt and image decoding belong to the caller.
+
+Inverse-transform each cell centre to local `(a,b)`; include
+`-w/2<=a<w/2`, `-h/2<b<=h/2`, then sample column
+`floor((a/w+.5)*columns)` and row `floor((.5-b/h)*rows)`.
+Bounding-box sampling uses 64-row tiles. Canonical pixels are not resampled
+when the solver grid changes. Material masks participate in the supplied
+ordered material stream, replacing both n and gamma; wall masks join the wall
+union independently. Existing source support rejection applies.
+
+Nonempty wall masks require `dx<=min(w/columns,h/rows)/sqrt(2)` and cannot contain
+alternating 2×2 diagonal-only contacts. Combined raster walls are checked for
+such grid contacts too. `PreparedScene.resolution_errors` reports Run blockers;
+`WaveSimulator2D.from_scene` rejects them before solver allocation. Material
+underresolution is a warning. These conservative guards do not certify arbitrary
+optical accuracy. The stencil, forcing and time integration remain unchanged.
+See the companion [mask contract](../../WaveStudio/docs/MASKS.md) and
+[V02-02 evidence](../../WaveStudio/validation/V02_02_RESULTS.md).
+
+## Source profiles and pulses (0.2.0.dev2 / V02-03)
+
+The [source API](SOURCES_0.2.md) adds uniform/Gaussian directional incident fields
+and a common immutable continuous/pulse temporal definition for all four source
+profiles. It specifies retarded angular waveforms, amplitude families, complete
+strip validation, scheduled status and bounded preparation/device ownership.
+All corrections remain additive in the existing recurrence, before measurements.
+The frozen coarse beam field gate remains open; finer cases do not release all
+parameter choices. See the [retained evidence](../../WaveStudio/validation/V02_03_RESULTS.md).
+
+## Shared lenses (0.2.0.dev3 / V02-05)
+
+`wave_sim2d.lenses.Lens` supplies validated plane/spherical geometry, signed radii,
+positive centre/edge thickness and bounded dx-independent contours. `prepare_scene`
+accepts Lens in the ordered material stream. Studio previews consume the same
+specification. Legacy lens_vertices remains unchanged. See [Lens API](LENSES_0.2.md)
+and [retained A02-04 results](../../WaveStudio/validation/V02_05_RESULTS.md).
